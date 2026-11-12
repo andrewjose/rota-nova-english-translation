@@ -1,0 +1,35 @@
+# ---- game data: never commit (copyrighted; build it from your own copy) ----
+work/
+out/
+fs/
+extracted/
+project/
+graphics/out/
+graphics/preview/
+*.nds
+*.NDS
+*.srl
+*.zip
+*.7z
+*.xdelta
+*.bps
+*.ips
+*.bin
+*.BIN
+*.DK4
+*.dk4
+*.fls
+*.pxl
+*.FNT
+*.dst
+*.sav
+# renders / screenshots of game pictures
+*.png
+*.bmp
+# local only
+scripts/scrub_private.txt
+config.local.*
+# python
+__pycache__/
+*.pyc
+.venv/

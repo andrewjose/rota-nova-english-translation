@@ -1,0 +1,6 @@
+# Python 3.10+
+ndspy>=4.2          # NDS ROM / filesystem
+keystone-engine>=0.9.2   # ARM assembler for the code patches
+Pillow>=10          # graphics regeneration (graphics/scripts)
+# optional, for headless playtesting with tools/playtest/dsh.py:
+# py-desmume>=0.0.9

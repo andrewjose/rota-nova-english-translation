@@ -1,0 +1,182 @@
+{
+ "FLS/M20.fls": {
+  "new": "db291ed7e9848ac405c7608d85c0f5f84aa5f3de",
+  "orig": "87224fbe974295156f5504f8eb2c2cd6940a3aff"
+ },
+ "FLS/M22.fls": {
+  "new": "f2ba338b472a904e79c54d7087f518f855d8cd26",
+  "orig": "cc9bfd75dc0f07d8e6ba4bd73ec96bc438104547"
+ },
+ "FLS/M24.fls": {
+  "new": "1ef9a5829b2079bdaaee4560f7ce99973e1b303f",
+  "orig": "05b745eab5ca079cdc79e4c3b44a34813da0c916"
+ },
+ "FLS/logo.fls": {
+  "new": "81a3dbfcd45759227ba538d6d1f5fccf108deead",
+  "orig": "7e904ef42313e50c82144aeef0927c3c8f427925"
+ },
+ "GRP/DSOBJ.DK4": {
+  "new": "f6c4c3c9011560f6ed962bff52244685545b8c37",
+  "orig": "9b7a603525190e2d91c2226fe5187e773396fe2a"
+ },
+ "GRP/DSOBJR.DK4": {
+  "new": "6aca38f21f2a3167e50a2d9465e62bf3740bf53e",
+  "orig": "99c91c46495f2df2e0db71fa7aa4ded9c88df813"
+ },
+ "Iseki/dock.pxl": {
+  "new": "6aafe5dcc8d167c28027478cfc0c75362b709796",
+  "orig": "11822c15ac591ca916040c62cfa0afe21b52aab4"
+ },
+ "_pxl/__frame.pxl": {
+  "new": "0dfde948250e066a89af531f06d60f7d6aab9df0",
+  "orig": "8d165435d31b5d6e6d073e8f34ccaa89fe523eba"
+ },
+ "_pxl/__marker.pxl": {
+  "new": "7647d1a09e7b3f67e0d73debaf6976f417a027a3",
+  "orig": "7c0a9bb206db14ac6fb711b5a1fdf34232e38767"
+ },
+ "_pxl/charselect.pxl": {
+  "new": "baccb263210192870ba8e3ffefe30e99021c02aa",
+  "orig": "8bbbbd8823d9e3261ffa8759e1fbc5aab3c78b9f"
+ },
+ "_pxl/chihofleetinfo.pxl": {
+  "new": "63dd3b7b5142a21c69fee0720d74c83ecc6f6d8a",
+  "orig": "a99a79b20fcf7cc08ca18772624eb4ca7798814f"
+ },
+ "_pxl/deck04.pxl": {
+  "new": "e12e9f5b616c9a49034a65d6da77b72d9368d0ba",
+  "orig": "b9df138158afda6c2416bb6f0f28ed25e244f785"
+ },
+ "_pxl/dividecrewinfo.pxl": {
+  "new": "89e08007aafb1c9a5ba253fc1cb8cda7ab3bba81",
+  "orig": "e95db6a1b7ce30821b0324949a3ffb872fae4cc7"
+ },
+ "_pxl/fleetinfo.pxl": {
+  "new": "583b7d0b72984956c0ad5d15e2c07aea5dae8c9f",
+  "orig": "49f983bda897062a3b3f2fa79a557439b5de9a20"
+ },
+ "_pxl/forceinfo.pxl": {
+  "new": "b6491cdb8940f3e0239c0d35b9bf31100b93f882",
+  "orig": "7eac00340f9bc705aa976e79167c9724df40bf49"
+ },
+ "_pxl/goldsearoutediscovery.pxl": {
+  "new": "1cad7e3a682bbaed149709b424aa6972af8049ec",
+  "orig": "78fa134aa96293cb62ef5fcaa4d0cc72f96c6968"
+ },
+ "_pxl/goldsearoutelog.pxl": {
+  "new": "a97233ace1486e5b6825ca48177c4da14c3094fe",
+  "orig": "d7976838fe9ed077f04b84bffdb9bc51ed29fe88"
+ },
+ "_pxl/goldsearoutelog2.pxl": {
+  "new": "17eaa452f77de84a7aafd293b6fe8a07b87180a4",
+  "orig": "3b63ab9fb476265c47531c917f5a525ae54d60e1"
+ },
+ "_pxl/haifuhin.pxl": {
+  "new": "015dabc2c2b87533b8bf860dc41ddb8d6e37416e",
+  "orig": "4a12a24d554f5c75335e8f70ee531519c729225d"
+ },
+ "_pxl/kakutei.pxl": {
+  "new": "8b530bf6d920f8489695d07d8e2fb0c0db71d165",
+  "orig": "3e1ce71655226d32f0e6920c6deea08908b6a480"
+ },
+ "_pxl/mysterymap/mys_hunt_d.pxl": {
+  "new": "a6b302105aae9705b2df420205582547be6bd190",
+  "orig": "850eb31734ae0beb653110fb50dd811ec41f60c4"
+ },
+ "_pxl/online/Online00.pxl": {
+  "new": "3f6093ec50d72ef8a04e45444aa2d982b306a091",
+  "orig": "337ac01f26f0afe7136db39e708bac11cd99bc60"
+ },
+ "_pxl/online/Online50.pxl": {
+  "new": "cdd215c792bd8a0e876f1600e99a54739ff38abd",
+  "orig": "19df4d89f5fb461fecb8fb1eaa417c7dbdb5a388"
+ },
+ "_pxl/online/Online51.pxl": {
+  "new": "ddf1b8d59862c2586bc255b0e981ee33dd671949",
+  "orig": "a9968205415ddc92b80a42045332048c7b708db3"
+ },
+ "_pxl/online/Online52.pxl": {
+  "new": "73c4143ea95bec0a35de4f82c552db2fe396ccbe",
+  "orig": "cc1cecee77f8ed46bb96526739bff6a1b7f06ad0"
+ },
+ "_pxl/online/Online53.pxl": {
+  "new": "5aaec9075cc7b877e5ca933a206fe8a8f43f37a3",
+  "orig": "6e75c23172fbf0968f06af4b94f6cb7f0efcd068"
+ },
+ "_pxl/online/Online54.pxl": {
+  "new": "822d6219f48c746581b81cdf5d8be2d9d5a027b2",
+  "orig": "92d370fa4fc3658b6ee06bbb346ff4a4892c4d94"
+ },
+ "_pxl/online/Online55.pxl": {
+  "new": "aaad7f4291a00d0d88fd2e5968e586f6c62df9e1",
+  "orig": "ffb19c56fcbc9f3b4776573e8962c989e5bd07b2"
+ },
+ "_pxl/online/Online56.pxl": {
+  "new": "a2ab75557406e77e0d211bed8ab2b20cbf82a6d0",
+  "orig": "81d74fce60ac7ff09e79c594d28e3e6a03d1030a"
+ },
+ "_pxl/online/Online57.pxl": {
+  "new": "0c2f0108a47a5c2ddbf0ac8e6302a025f6b7d7be",
+  "orig": "89bb5b62694eabea30799e829c5ce421d9d29973"
+ },
+ "_pxl/online/Online58.pxl": {
+  "new": "1c3014f78bd914fbc9a229b88913277fbda0a0a0",
+  "orig": "1353e24ea6bf5ab7939a4553862fa59cb5b81b0c"
+ },
+ "_pxl/online/Online59.pxl": {
+  "new": "3bb9283ab8f6f8c114377f4cbd2447c9d228ebdd",
+  "orig": "c2bfd7fbf94c24bb2045ad764ba151b37b1f32b2"
+ },
+ "_pxl/online/Online60.pxl": {
+  "new": "e2973bc2d8e555da92b8ee194a0ffa158162a3d5",
+  "orig": "236f3a91fa1254eabfc08c2f7b740d56ec800a77"
+ },
+ "_pxl/online/Online61.pxl": {
+  "new": "0b935f18a7cfbd00f6b360b45f4b049faebc221f",
+  "orig": "5aabf820ce41e72567638ecdd59f45d433a206ec"
+ },
+ "_pxl/online/Online62.pxl": {
+  "new": "a719d6be9a32707e4ede9e8d77e92033ef836aef",
+  "orig": "916ff77d6a481bc3fa20ef9070107295ea5cdc7c"
+ },
+ "_pxl/personinfo.pxl": {
+  "new": "db4a7777cdaace6f44a1c21e431a5196ffeed97a",
+  "orig": "e93d318d5d8c3e22ec6ef528f09d85f02fa2349f"
+ },
+ "_pxl/saveloadinfo.pxl": {
+  "new": "4b77f2699cb4bc7f20ff3355b7a98a8e10eedefa",
+  "orig": "4275a019c5bbaf0c59628da1f2509c79ec54ab33"
+ },
+ "_pxl/senrihin.pxl": {
+  "new": "2d208d83462f283d2f76554b369330784f2d2b2e",
+  "orig": "1406cb3f5ff6d72acf7e9aea18dd40aaf3e57bd1"
+ },
+ "_pxl/shipinfo.pxl": {
+  "new": "e7797f19ba1cf7a7096377299d4ab85e61a9953a",
+  "orig": "3ffc1ffbdb477f5e63f1e1c9047d2db3c04f9647"
+ },
+ "_pxl/slackimg12.pxl": {
+  "new": "a3e4cd2a0ec96feb4a6079ffab5b6f3b343fdbf6",
+  "orig": "9c2d34b84e2dd8663ec7750d069d6a622381912e"
+ },
+ "_pxl/slackimg20.pxl": {
+  "new": "83fe8c38a33a5cce6d9c92cfc279094afe5efd48",
+  "orig": "ca8c2e4e9d2494fee6c9d19fe8f78dc0045ea712"
+ },
+ "_pxl/tempcargo.pxl": {
+  "new": "3c5dadb4d6fa804b30b93efa03b63c8d5af8bbe6",
+  "orig": "4c3f44f4220802624d01d314bf4eb018b63bed33"
+ },
+ "_pxl/title/title02.pxl": {
+  "new": "59d5bdf31a5a1b0aa3d2b1da34d3bc338b9a31b5",
+  "orig": "0ba9278f6335857d9dc46f333882dacea2bc6193"
+ },
+ "_pxl/title/title06.pxl": {
+  "new": "c64a897d785695c742ba4a3121134eb7331e99a3",
+  "orig": "4522e312cdb2c276fec37e4203e164c8d92adb4d"
+ },
+ "_pxl/towninfo.pxl": {
+  "new": "4242fa4cf92929efdb51f0df2034e76859ac827c",
+  "orig": "952fc8b757be79e7b7cf2a2c76514a4df69c326b"
+ }
+}
