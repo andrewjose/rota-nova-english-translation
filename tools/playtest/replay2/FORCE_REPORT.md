@@ -49,5 +49,7 @@ and `validate_extra.py` report 0 issues.
 ## Files
 
 `force.py`, `force_report.py`, `selftest_force.py`, `mkforcebase.py`; `force_issues.csv` (every flagged row before
-the fixes). Full run output (rows.csv, targets.csv, screenshots) is kept on Andrew's PC under the project's
-`tests\force_v032\` folder, not in the repo (screenshots are game graphics).
+the fixes). Per-row results (rows.csv, targets.csv for every run) and the screenshots of the flagged and re-checked
+rows are kept outside the repo, in the project's `tests\force_v032\` folder (screenshots are game graphics); boxes
+named `i-01` are lines the block printed before the first jump. The other ~6,000 screenshots were not kept: rerun
+`force.py` to regenerate any of them.
