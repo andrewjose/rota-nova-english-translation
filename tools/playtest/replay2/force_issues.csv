@@ -1,0 +1,7 @@
+run,file,block,ins,slot,kind,flags,shot,text
+flag-gated,0,123,33,0,text,double_period,F0_b123_i033_s0_n012.png,I'm with Castor & Co..
+flag-gated,2,45,61,0,text,double_period,F2_b045_i061_s0_n005.png,It wasn't just luck this time. Luck\nalone can't beat a guy like him.\nThis is the real strength\nof Castor & Co..
+flag-gated,2,115,22,0,text,double_period,F2_b115_i022_s0_n009.png,I'm with Castor & Co..
+other reasons,0,44,114,0,text,double_period,F0_b044_i114_s0_n005.png,"I'm lending this money because I trust\nRafael Castor,\nthe leader of Castor & Co..\nYou're the one responsible."
+other reasons,0,44,117,0,text,double_period,F0_b044_i117_s0_n008.png,"In other words,\nRafael Castor is\nthis ship's captain, the fleet's admiral,\nand leader of Castor & Co.."
+other reasons,3,136,37,0,text,orphan:gambling?,F3_b136_i037_s0_n004.png,"Not good enough... Oh, keep the drink.\nSay, are you really that confident in your\ngambling?"

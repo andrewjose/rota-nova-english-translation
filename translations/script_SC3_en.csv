@@ -2363,7 +2363,7 @@ data/SC3.DK4,136,15,1,choice1,,356,924fb47a8162fe6e37df108ad4eb88412b38efb5,Decl
 data/SC3.DK4,136,22,0,text,20,406,db8126fbc7f3509b1e516f5e3b4f9ed551858081,Then I'll take that drink.
 data/SC3.DK4,136,24,0,text,20,436,f7fcb5bce9b4a5bdbe533d263a93ad82f49f57ac,...Ahh. That's good. Thanks.\nSee you around.
 data/SC3.DK4,136,30,0,text,20,498,d609bd8940b8212b9d68e7b656ecf8d89af8d3e1,"Tch, you got me. First time I've lost in\nages. Here."
-data/SC3.DK4,136,37,0,text,3,582,f4f9dcdf6d9381c39fadc7cc274e12b7822000dd,"Not good enough... Oh, keep the drink.\nSay, are you really that confident in your\ngambling?"
+data/SC3.DK4,136,37,0,text,3,582,f4f9dcdf6d9381c39fadc7cc274e12b7822000dd,"Not good enough... Oh, keep the drink.\nSay, are you really that confident\nin your gambling?"
 data/SC3.DK4,136,38,0,text,20,676,a75b6ce0e24c5d96d6723a30d5477e11d85a73c7,"Sure am. In gambling, what matters is\ninsight and luck."
 data/SC3.DK4,136,39,0,text,20,730,8a09b1d0a2cd40938fb6a9aabc685fa7db7614fa,I've got both. Guess you could say I was\nborn to gamble.
 data/SC3.DK4,136,40,0,text,10,810,0d5dd443423fb93d28abaa59a41ae661f75db572,"Luck aside, insight, you say?"

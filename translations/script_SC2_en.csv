@@ -77,7 +77,7 @@ data/SC2.DK4,12,15,0,text,27,550,1b715bebe3ce81b5bb289c65fbdd254e04e2e036,Respon
 data/SC2.DK4,12,16,0,text,185,568,a6e642886774aba88039a6f176e5fa49da8dd5f4,"Anyhow,\nwhy do we keep chasin'\n[FO] around?"
 data/SC2.DK4,12,17,0,text,184,618,9b1e981acfe34faf77da2c62ddc02a1a5cdf2a43,"Heh, there's a reason you\ncan't tell the rest of us, right!?"
 data/SC2.DK4,12,18,0,text,27,668,37281fa559f09e5432745f213c1968125199fe77,!!!
-data/SC2.DK4,12,19,0,text,184,682,5bd0b7e12c0dd4e87142eb32c910ce277fde270d,"All you really want is to get the\n""Bloody Shamshir"" back\nfrom [FO].\nIt was your daddy's, after all!"
+data/SC2.DK4,12,19,0,text,184,682,5bd0b7e12c0dd4e87142eb32c910ce277fde270d,"All you really want is to get the\n""Bloody Shamshir"" back\nfrom [FO]\nIt was your daddy's, after all!"
 data/SC2.DK4,12,20,0,text,27,784,c4b694562cd4619d76f495a7ea63686b710a6c16,That's... I didn't mean...
 data/SC2.DK4,12,21,0,text,183,818,9f43f4196017c23a2ed74cad39fd144a57858d6d,You've been a mess lately.\nNobody's fool enough to follow a boss\nwho can't make money. Get ready!
 data/SC2.DK4,12,24,0,text,2,918,21e289507d9d4aee0de430cfd19dee4d0c93a46d,"At this rate,\nthat pirate queen is done for!\nWhat do I do..."
@@ -287,7 +287,7 @@ data/SC2.DK4,24,13,0,text,2,760,4a4310a89a702fea5d3f0183e533fbbe6a529898,"And if
 data/SC2.DK4,24,14,0,text,9,824,2130e1486c025e8880861ec3057db62f04e63a0c,That's our [FI].\nExactly!
 data/SC2.DK4,25,5,0,text,9,30,e488681851f4dd9a59441de94f2c670c492170c0,Poor Mr. Speyer...
 data/SC2.DK4,25,11,0,text,20,94,16840e6dcd39fd904262330a78f318d2ceb4c99b,Crushed over a stupid quarrel...\nHe must have some regrets.
-data/SC2.DK4,25,13,0,text,2,164,7a9988b6661c489374355b421cddb93b23782ae2,Hmph. He had it coming.\nThat's what he gets for trying\nto crush our [FO].
+data/SC2.DK4,25,13,0,text,2,164,7a9988b6661c489374355b421cddb93b23782ae2,Hmph. He had it coming.\nThat's what he gets for trying\nto crush our [FO]
 data/SC2.DK4,26,1,0,text,2,10,9c1ea3344d69571f75111cda4200bff455a2f166,...?
 data/SC2.DK4,26,7,0,text,20,44,ef4583d8e61b24f7a03adca9e4bc5821fcd71d2b,[FI]!\nThat ship's flag!
 data/SC2.DK4,26,9,0,text,2,72,46a6d3c316d8ce3988ed166852b30db895163953,"That ""skull in a glass"" flag...\nThat's the English Crown's pirate...\nClifford's ship..."
@@ -758,7 +758,7 @@ data/SC2.DK4,45,49,0,text,151,994,077cb029712c98c6f2805811fa8f66592eec9dd0,To th
 data/SC2.DK4,45,51,0,text,16,1066,80f550cfb981e04c26f31463ed5c64667b96c2e5,To think you'd drive Hayreddin\nthis far into a corner...
 data/SC2.DK4,45,52,0,text,16,1124,fe6c1744112b96f4a234c7412f2561999530c251,"[FI],\nI see you in a new light."
 data/SC2.DK4,45,55,0,text,9,1158,b1e224f332c37c27bc327a359e5993a72d1d2ffd,Who'd have thought we could bring\nthe Hayreddin Army under our banner.
-data/SC2.DK4,45,61,0,text,20,1238,168de9d6463f4a7ac1cb83989133fd9d1150690b,It wasn't just luck this time. Luck\nalone can't beat a guy like him.\nThis is the real strength\nof [FO].
+data/SC2.DK4,45,61,0,text,20,1238,168de9d6463f4a7ac1cb83989133fd9d1150690b,It wasn't just luck this time. Luck\nalone can't beat a guy like him.\nThis is the real strength\nof [FO]
 data/SC2.DK4,45,63,0,text,2,1324,0821ad86af74546c7014a467b50736bcbaff87a0,"Honestly, I can't believe it either.\nBut it's because everyone lent me\ntheir strength. That ""Pirate King""\nanswering to us..."
 data/SC2.DK4,45,70,0,text,151,1476,90c197e33bf5bfe214d175dc3943487a418694c5,It's 'cause you're our Admiral\nthat everyone pulled together\nand got this far!
 data/SC2.DK4,45,72,0,text,16,1556,32328f54c70d3367488b490e364e104f1b722317,"Isn't it precisely because of you,\n[FI], that everyone\nlent their strength?"
@@ -854,7 +854,7 @@ data/SC2.DK4,49,8,0,text,40,314,32f3f8864a713151c9196cdb8b63948bf95d1f85,Camille
 data/SC2.DK4,49,9,0,text,56,384,b1a8f3696f3d5505a99dd23bd7dcfe2f0f259703,"Master Marinus opposed the alliance.\nI was on pins and needles\nmore than once, I assure you..."
 data/SC2.DK4,49,10,0,text,40,488,ceaf8b6deeb73d526c5c4023e2b1dbccd345e328,That Marinus...\nHe insists on defying me to the end.
 data/SC2.DK4,49,11,0,text,56,548,3a89728e073a718eb72831265cd860491b11a853,"But there's no need to worry.\nThe talks went off without a hitch,\nand I've already taken measures."
-data/SC2.DK4,49,12,0,text,56,636,4d13e489af47f20b18e2eabcc71ed5e6e5f6142c,Master Marinus will surely never\nreturn to [FO].
+data/SC2.DK4,49,12,0,text,56,636,4d13e489af47f20b18e2eabcc71ed5e6e5f6142c,Master Marinus will surely never\nreturn to [FO]
 data/SC2.DK4,49,13,0,text,40,700,dd69dade908e587697d78cf7c7bd5e181ffdeeae,Hm... I see.\nThen there's nothing he can do...
 data/SC2.DK4,50,1,0,text,56,10,1fc292c8e646493b2d055cbb74fcbf32046a8cf3,"[FI],\nit has been a long while."
 data/SC2.DK4,50,2,0,text,2,42,aeb966655cd63172144cbd68047be8dd657f17b2,"Oh, Mr. Coen's envoy."
@@ -970,7 +970,7 @@ data/SC2.DK4,60,7,0,text,43,62,212fd18b7b267e626521733d2fd6e85792ba58b1,And late
 data/SC2.DK4,60,9,0,text,43,130,a4f7779f5aa1502b0fa13afada0f5a5899f75ab1,"Maldonado, beaten...\n[FO], is it...?\nThey're better than I expected."
 data/SC2.DK4,60,14,0,text,43,220,bc37d787f30c0c598df632cb6bd81c1a3550eae6,"With Clifford gone, I thought my\n""Independence Plan"" would be easy..."
 data/SC2.DK4,60,16,0,text,43,286,791082d2b40efb94960b87f24a5493763ade5030,"I thought if I used Maldonado to crush\nClifford, my ""Independence Plan""\nwould be easy..."
-data/SC2.DK4,60,18,0,text,43,374,d99c5667b136d448f525fb89e424863b7eb99a9a,"It's come to this, then. I'll have to\nthrow everything I have at\ncrushing [FO]."
+data/SC2.DK4,60,18,0,text,43,374,d99c5667b136d448f525fb89e424863b7eb99a9a,"It's come to this, then. I'll have to\nthrow everything I have at\ncrushing [FO]"
 data/SC2.DK4,61,1,0,text,28,10,82b9341275ac8e428db45618220cd67e808f8d2b,That's far enough.
 data/SC2.DK4,61,6,0,text,151,46,bd53f36a8fc36317c841690de2b47d9221323597,"Ugh! What are you doing?!\nLet go of me, damn it!"
 data/SC2.DK4,61,8,0,text,9,86,00da2ba67d9f0c6ade4649195daafc02d07fc457,Ugh! What are you doing? Let go!\nAh! You're...!!
@@ -2397,7 +2397,7 @@ data/SC2.DK4,115,18,0,text,3,458,f6cfaba131effbbf44d7a7b45d6312e7ac413ab5,?
 data/SC2.DK4,115,19,0,text,180,468,37eb0b4eca7a71982877af70972a094a85ac415d,We've got a problem.\nWe can't lay a finger on 'em now...
 data/SC2.DK4,115,20,0,text,3,524,2e16e089b2311777a8e3e7636f493bfd231e8074,...Are you the bandits who've been\nraiding the town of Sao Jorge?
 data/SC2.DK4,115,21,0,text,180,586,6accc57c5a0a0abc545f7c0993b22d26c9cebc3a,Wh-What?!\nWho the hell are you?
-data/SC2.DK4,115,22,0,text,3,626,aca60333428191b53be42a5cb7d12228c44aa836,I'm with [FO].
+data/SC2.DK4,115,22,0,text,3,626,aca60333428191b53be42a5cb7d12228c44aa836,I'm with [FO]
 data/SC2.DK4,115,23,0,text,180,642,3b3210b3472737cf1dd4a668613150306bfa0add,What?!\nYou're the ones helpin' guard that\ntown! You're a damn nuisance!
 data/SC2.DK4,115,24,0,text,180,722,18f423702ee58291775744600cc303aa5536f735,"Thanks to you, we can't raid it!\nWe'll starve!"
 data/SC2.DK4,115,25,0,text,10,778,e1d60af480ca68a509117d9ea0d7c7fd7eea876a,Mighty bold talk for a thief!\nWe can't abandon the townsfolk\nwhen they're in trouble!
@@ -4005,7 +4005,7 @@ data/SC2.DK4,168,40,0,text,2,1332,f026a76cba15695836313befc7be8a30593ed37b,"What
 data/SC2.DK4,168,41,0,text,9,1410,7a62e6c50bffe781b3fd19d126aced9a64097001,"Every last one of us is\nanything but learned.\nCome on, let's talk to him."
 data/SC2.DK4,168,46,0,text,20,1514,dfdac457d56c2c08f86097ba6058074ba3b656e8,"""Anything but learned""...\nDoes that include me...?"
 data/SC2.DK4,168,48,0,text,76,1560,28e054bd1500a0fc02fe000866033010d87a3d5c,Wh-what do you lot want?
-data/SC2.DK4,168,49,0,text,9,1594,ed3b0ece2d1db370433a5df8956946362206594d,"You're Mikhail, right?\nWe'd like your vast knowledge put\nto use for [FO]."
+data/SC2.DK4,168,49,0,text,9,1594,ed3b0ece2d1db370433a5df8956946362206594d,"You're Mikhail, right?\nWe'd like your vast knowledge put\nto use for [FO]"
 data/SC2.DK4,168,50,0,text,9,1664,47e548918917fb00b1b0645d0715da6ac925a999,We'd really like you\nto join us!
 data/SC2.DK4,168,51,0,text,76,1710,ce5270dbd089e91c3af1c6ad28629dd29d1f642f,Join you...? I've no intention\nof ever leaving this town.\nAnd I refuse invitations from men.
 data/SC2.DK4,168,52,0,text,9,1808,cdd9b42a4f1b87d424004fd677d0780a4761eb48,Please.\nWe need your knowledge.
@@ -4082,7 +4082,7 @@ data/SC2.DK4,170,18,0,text,2,556,fe506816f764a4d162771ce6333e925a9974c954,"W-wel
 data/SC2.DK4,170,19,0,text,25,594,8d1f9122c2bbde0a190a3a9b286abb01a519bd52,So...\ncould you give me some advice?\nI'm in real trouble.
 data/SC2.DK4,170,20,0,text,2,674,03f90dbe7662dec29ec9637305a80cd33fd21ec5,"Sure! Tell me anything.\nI'm an admiral, you know."
 data/SC2.DK4,170,21,0,text,25,740,19484a244bc5e93da51a98ec92820a1dc1bedcdc,An admiral?
-data/SC2.DK4,170,22,0,text,2,754,1dbbfcc8b609a7ffbb369edf813d4214435fc435,I lead a fleet called [FO].
+data/SC2.DK4,170,22,0,text,2,754,1dbbfcc8b609a7ffbb369edf813d4214435fc435,I lead a fleet called [FO]
 data/SC2.DK4,170,23,0,text,25,802,590e30385c3241163ea3b369d98eefbb4fe18d81,"Wow!\nYou're amazing, miss!"
 data/SC2.DK4,170,24,0,text,2,838,a6d978560fe8617210e43343b4449ad723d8c073,"Huh.\nI thought you were just a cheeky\nbrat, but you're kinda cute."
 data/SC2.DK4,170,25,0,text,2,922,f69feb6e03fe8deaddc3a265752c4d1c933bb8c7,"...So, what's the problem? Money?"

@@ -225,6 +225,12 @@ A public repository may not contain the game's text or bytes. So:
 - **Event replay:** every text-bearing event was run in the game; each dialogue box was screenshotted and its ink
   compared with what the font should produce (18,877 boxes, 0 problems). 72 events first looked "stuck at a battle";
   they were waiting for a button on a full-screen picture, and a second pass with a timed press ran them to the end.
+- **Forced lines (v0.3.2):** branches that need story flags were not reached by the replay. Instead of setting
+  each flag, a hook rewrites the game's "next instruction" pointer, the way a debugger's "set next statement" works:
+  the event starts normally, then jumps to each unseen line in turn, so the game's own code expands and draws it.
+  For lines with eight alternative wordings, the instruction is edited in memory so all eight choices point at the
+  wording under test. All 6,130 lines the replay had missed (2,590 of them behind story flags) were shown this
+  way; two real problems (a doubled period after the company name, one stranded word) were found and fixed.
 - **Mode and battle tests:** 46 menu screens, all four endings, and one story battle both won and lost.
 - **melonDS** (headless, built from source) for the start-up fix.
 - **Typesetting model** (`tools/typeset_check.py`): the printer's wrap rule was measured on the real code

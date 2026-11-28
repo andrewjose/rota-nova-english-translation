@@ -36,9 +36,9 @@ The output written by `ndspy` is 60,437,768 bytes (trailing padding not kept).
 7. **SC0–3** (`tools/sc_tool.py build` + `check` per file).
 8. Assemble with ndspy (only changed files are replaced).
 
-Measured result of the v0.3.1 build (MD5 `c1dd38394ab6120e97773107caf6c820`): 235 arm9 strings moved (all
+Measured result of the v0.3.2 build (MD5 `aa0b1a57d134b85a5274e0e2dc038c94`; v0.3.1 was `c1dd38394ab6120e97773107caf6c820`): 235 arm9 strings moved (all
 in-image, 7,164 B in-image free left), ITCM pool 0x8B0 = 2,224 / 18,240 B (name entry, BDY1, CPK1), arm9 1,519,912 B,
-MESFILE 182,356 B in 41 entries with the 8 KB cache patch, HELP 47,412 B, SC0 +18,876 B / SC1 +21,812 / SC2 +21,172 /
+MESFILE 182,356 B in 41 entries with the 8 KB cache patch, HELP 47,412 B, SC0 +18,864 B / SC1 +21,812 / SC2 +21,172 /
 SC3 +14,748, 0 oversize events, typeset summary all 0.
 
 ## 3. Public data format and hash verification
@@ -289,6 +289,19 @@ Fonts: DejaVu Sans 2.37 (Bold, Condensed Bold, Book), Liberation Sans 2.1.5 Bold
   (+0x0C); fleet 0x022CFD70 + 0x84·hero (+0x34/+0x38 x, y; +0x3C port); ships 0x022D9E94 + 0x8C·i (+0x3E water,
   +0x40 food); clock 0x022CFD5C (half-hours); hero event flags 0x02276FBC. Event trigger checker 0x02021EAC, prep
   0x02021934, runner 0x02023E04.
+- `tools/playtest/replay2/force.py` (v0.3.2): shows any script row on screen without reaching its story state.
+  `kit.run_event` dispatches the row's block from a "stop at Ceuta?" prompt; the block runs normally until the
+  walker (0x0202A510, current instruction at [r1+4]) reaches its first text-kind instruction; from then on, each time
+  the walker is about to decode an instruction, [r1+4] is set to the next target row (block code start from the
+  executor hook at 0x02023FFC, so address = code + pos − 8). For an 8-variant line (class 2 sub 1, op 0x41xx) the
+  loaded copy is patched first: mask byte (low byte of the first halfword) = 0 and all 8 offsets = the wanted
+  slot's, so whatever slot the game picks prints that variant. Boxes/menus get replay2's checks (ink per line vs
+  the font model, width, ink outside the box, non-ASCII, blank glyphs; menu ink/width vs the highlight bar).
+  `--early` jumps at the block's first instruction (SC0 b44 stalls before its first line from the Ceuta base).
+  `force_report.py` adds text checks on the printed string (tokens left, control bytes, >4 lines, a wrapped
+  sentence leaving one word on the last line, a doubled period) and recomputes row matching (`\x1c` + letter = name token).
+  `selftest_force.py` blanks glyph 'e' and requires flags; `mkforcebase.py ROM DIR` makes the base state from a
+  cold boot. Text is expanded with the base save's state (Rafael, Castor & Co.), not the branch's own.
 
 ## 10. Dead ends and lessons
 
@@ -319,7 +332,9 @@ Fonts: DejaVu Sans 2.37 (Bold, Condensed Bold, Book), Liberation Sans 2.1.5 Bold
 
 - Tested in DeSmuME and a headless melonDS (direct boot, FreeBIOS); real hardware, flashcarts, melonDS with real
   BIOS/firmware and DSi mode untested.
-- Event replay covered one branch per event (first choice, one 8-variant line); other branches partly by hand.
+- Event replay covered one branch per event (first choice, one 8-variant line); v0.3.2 forced all 6,130 never-shown
+  rows (2,590 flag-gated) on screen one by one (all shown; `tools/playtest/replay2/FORCE_REPORT.md`), but out of their story context: names and the speaker's portrait come from
+  the base save, and the lines around them are not the branch's own.
 - Coverage beyond the story: 46 menu screens (title, setup with sound test, extras, gallery, Great Race), all four
   endings to the title (no staff roll, as in Japanese), one story battle won and lost (sea battle, boarding, duel,
   spoils, Game Over). Not reachable: Great Race race (needs a 2nd DS), corrupt-save message (text only).

@@ -1,4 +1,4 @@
-# Daikoukai Jidai IV: Rota Nova — English fan translation (v0.3.1)
+# Daikoukai Jidai IV: Rota Nova — English fan translation (v0.3.2)
 
 An English translation patch for the Japanese Nintendo DS game **Daikoukai Jidai IV: Rota Nova**
 (Uncharted Waters IV: Rota Nova, Koei; game code **ADKJ**), built from your own copy of the game.
@@ -10,7 +10,7 @@ game-derived file is produced on your machine from your own legally obtained cop
 
 | | |
 |---|---|
-| Status | v0.3.1 — complete translation, deep-playtested in **DeSmuME** on all four story routes, all four endings and the extra modes; boots and plays in **melonDS** (boot fix); not yet tested on real hardware |
+| Status | v0.3.2 — complete translation, deep-playtested in **DeSmuME** on all four story routes, all four endings and the extra modes; boots and plays in **melonDS** (boot fix); not yet tested on real hardware |
 | Translated | 24,619 event-script lines (all four heroes), 3,668 system messages, 202 help pages, ~2,400 menu/item/port/ship/character strings, 45 pictures (info panels, ring menu, title prompts, movie subtitles, About Online slides, a boot slide) |
 | Engine work | variable-width font, real descenders and punctuation glyphs, Latin name entry with 16-letter names, ASCII numbers, fixes for line breaks, help-page layout, button bars, sea-mode panels, item panel, birthday calendar and cannon picker; a boot fix for the melonDS white screen |
 
@@ -28,7 +28,7 @@ command.
    On Debian/Ubuntu also install the fonts used to redraw the pictures:
    `sudo apt install fonts-dejavu-core fonts-dejavu-extra fonts-liberation`.
 3. Run `python3 build.py --rom "Daikoukai Jidai IV - Rota Nova (Japan).nds"`.
-4. Load `work/out/DK4_RotaNova_English_v0.3.1.nds` in your emulator (tested with DeSmuME and melonDS; flashcarts and real hardware are untested).
+4. Load `work/out/DK4_RotaNova_English_v0.3.2.nds` in your emulator (tested with DeSmuME and melonDS; flashcarts and real hardware are untested).
 
 Documentation comes in three levels:
 
@@ -118,7 +118,7 @@ scripts/scrub_check.sh   pre-publish check (no Japanese, no game data, no privat
 docs/                    three-level documentation
 ```
 
-## Known issues (v0.3.1)
+## Known issues (v0.3.2)
 
 - Tested in DeSmuME (headless, scripted) and booted/played in a headless melonDS build. Not yet tested on real DS
   hardware, flashcarts or melonDS with real BIOS/firmware dumps.

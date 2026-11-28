@@ -43,12 +43,16 @@ Rafael's route, through several ports on the others), every port building and ev
 and loading was checked, all four endings were played to the end, a battle was both won and lost, and the title,
 setup, extras and gallery menus were gone through screen by screen. In addition, every story event in the game was
 replayed automatically and each of more than 18,000 dialogue boxes was checked for cut-off or garbled letters. No
-crashes or freezes were found. The start-up fix was checked in melonDS.
+crashes or freezes were found. The start-up fix was checked in melonDS. For v0.3.2, the 6,130 lines the replay never reached
+(lines that only appear after particular story choices, menus or alternative wordings) were each shown on screen and
+checked too; the problems were a doubled full stop after the company name ("Castor & Co..") and one word left alone
+on a line, both fixed.
 
 ## What is not done yet
 
 - It has not been tested on a real DS or a flashcart, only in emulators.
-- Some story branches (other choices, events after battles) were only partly played.
+- Some story branches (other choices, events after battles) were only partly played. Their lines have all been
+  shown and checked one by one, but not in the order and situation a player meets them.
 - The title logo, a few shop signs and the name captions of the attract movie are still in Japanese.
 - Very long names (three parts of 16 letters each) can spill over the line in the four places where the full name is
   printed.

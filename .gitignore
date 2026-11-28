@@ -33,3 +33,20 @@ config.local.*
 __pycache__/
 *.pyc
 .venv/
+# local playtest kit (machine-specific paths); only the forced-row tools and their kit helpers are published
+tools/playtest/PLAYTEST_BRIEF.md
+tools/playtest/battles/
+tools/playtest/nav/
+tools/playtest/rn_playtest_kit.tar.gz
+tools/playtest/kit/*
+!tools/playtest/kit/kit.py
+tools/playtest/replay2/*
+!tools/playtest/replay2/replay.py
+!tools/playtest/replay2/replay2.py
+!tools/playtest/replay2/force.py
+!tools/playtest/replay2/force_report.py
+!tools/playtest/replay2/selftest_force.py
+!tools/playtest/replay2/mkforcebase.py
+!tools/playtest/replay2/FORCE_REPORT.md
+!tools/playtest/replay2/force_issues.csv
+!tools/playtest/replay2/never_shown_keys.csv

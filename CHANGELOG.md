@@ -3,6 +3,21 @@
 All versions were tested in DeSmuME (headless, scripted through py-desmume) unless noted. Issue IDs in brackets
 (H.., D.., DR.., DRIL.., DH.., S2-..) refer to the internal playtest reports.
 
+## v0.3.2
+- **Every flag-gated story line seen on screen.** The 2,590 script rows the v0.3 replay never reached because a branch
+  needed story flags it hadn't set were each shown in a real dialogue box (new `tools/playtest/replay2/force.py`:
+  the block runs to its first line, then the game's script walker is pointed at each unseen row; 8-variant lines are
+  patched in RAM to print each variant). Checked for overflow, wrong breaks, missing glyphs, leftover Japanese,
+  control bytes, single-word last lines and double periods: one real problem, below. Report:
+  `tools/playtest/replay2/FORCE_REPORT.md`.
+- **Company name + period.** Rafael's and Lil's companies are "Castor & Co." and "Argot & Co.", so 16 lines that put
+  a full stop after the company name printed "Castor & Co.." (e.g. "I'm with Castor & Co.."). The extra period is
+  gone (SC0 9 lines, SC2 7; "Co...." ellipses kept). All 16 re-checked on screen.
+- **The other 3,540 never-shown rows** (behind unreached menus, other 8-variant wordings, stalled scenes, post-battle
+  branches) were forced the same way: all shown. One more fix: a Maria line that left "gambling?" alone on the last
+  line is re-broken (SC3 block 136). In total all 6,130 rows the replay never reached have now been on screen.
+- Only `data/SC0.DK4`, `data/SC2.DK4` and `data/SC3.DK4` change; arm9 is identical to v0.3.1, so v0.3.1 savestates still load.
+
 ## v0.3.1
 - **melonDS boot fix.** melonDS showed two white screens: the ARM9's start-up code clears its bss, which overlaps the
   ARM7 program at 0x02380000 while the ARM7 is still copying itself out of it. The ARM9 now waits for the ARM7's copy
