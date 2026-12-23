@@ -22,6 +22,19 @@ def inpaint(P, area, mask):
             new={q:m for q in todo}
         for (x,y),v in new.items(): P.set(x,y,v)
         todo-=set(new)
+WOOD=('Sale','Local','Cargo','Sell','Buy','Storage','Handouts','Spoils')   # wood plates: the grain runs along the row
+def wood(P, area, drop, ink):
+    """every row of the plate gets one tone, the median of its text-free pixels (v0.3.3; inpainting left speckles)"""
+    x0,y0,x1,y1=area; rows=[]
+    for y in range(y0,y1+1):
+        v=sorted(P.get(x,y) for x in range(x0,x1+1) if (x,y) not in drop and P.get(x,y))
+        if len(v)<3: v=sorted(P.get(x,y) for x in range(x0,x1+1) if (x,y) not in ink and P.get(x,y))
+        tone=v[len(v)//2] if len(v)>=3 else None
+        rows.append((y,tone))
+    known=[(y,t) for y,t in rows if t is not None]
+    for y,t in rows:                                 # a row fully covered by text: tone of the nearest free row
+        if t is None: t=min(known,key=lambda k: (abs(k[0]-y),k[0]))[1]
+        for x in range(x0,x1+1): P.set(x,y,t)
 def process(im, items, log=print):
     P=im.p
     for area,s,t in items:
@@ -33,18 +46,23 @@ def process(im, items, log=print):
                 if P.get(x,y)==0 and any((x+dx,y+dy) in ts for dx,dy in ((-1,0),(0,-1),(-1,-1),(1,0),(0,1)))]
         use_shadow=len(shadow)>len(text)*0.25
         bb=(min(x for x,_ in text),min(y for _,y in text),max(x for x,_ in text),max(y for _,y in text))
-        inpaint(P, area, text+(shadow if use_shadow else []))
+        if s in WOOD:                                # drop = text, its dark shadow and their neighbours
+            wood(P, area, {(x+i,y+j) for x,y in text+shadow for i in (-1,0,1) for j in (-1,0,1)}, set(text+shadow))
+        else: inpaint(P, area, text+(shadow if use_shadow else []))
         cy=(bb[1]+bb[3])/2
         if s in ('\u2642','\u2640'):
             f=ImageFont.truetype(FONTS['dvb'],12); L=Image.new('L',(P.w,P.h),0); d=ImageDraw.Draw(L)
             b=f.getbbox(s); d.text(((x0+x1+1)/2-(b[0]+b[2])/2, cy-(b[1]+b[3])/2+0.5), s, font=f, fill=255)
             A=L.load(); pts=[(x,y) for y in range(y0,y1+1) for x in range(x0,x1+1) if A[x,y]>=128]
         else:
+            import gfxlib
+            old=gfxlib._AF
+            if s in WOOD: gfxlib._AF=vwf_font()[0]; cy+=1   # same font with descenders (one row higher): Cargo, Buy
             w=gwidth(s)
             if w>x1-x0+1: log(f'  WARN {s!r} {w}px > area {x1-x0+1}px')
             gx=x0+(x1-x0+1-w)//2; gy=int(round(cy-6))   # caps rows 2..10 -> centre row 6
             gy=max(y0-2, min(y1-10, gy))
-            pts=[]; gdraw(lambda x,y: pts.append((x,y)), gx, gy, s)
+            pts=[]; gdraw(lambda x,y: pts.append((x,y)), gx, gy, s); gfxlib._AF=old
         ps=set(pts)
         if use_shadow:
             for x,y in pts:

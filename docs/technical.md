@@ -16,7 +16,7 @@ arm9 image, **file offset = RAM − 0x02000000**. Plain summary: [overview.md](o
 | arm9 | 1,516,760 bytes, module params at file 0xB4C; autoload list ITCM 0x01FF8000 size 0x1B20, DTCM 0x027E0000 size 0x660 |
 
 `repo_csv.py`, `dk4.py build` (via `original.sha1`) and every patch (via per-site SHA-1) refuse other inputs.
-The output written by `ndspy` is 60,437,768 bytes (trailing padding not kept).
+The output written by `ndspy` is 60,438,792 bytes (trailing padding not kept).
 
 ## 2. Build order (`dk4.py build`)
 
@@ -31,15 +31,16 @@ The output written by `ndspy` is 60,437,768 bytes (trailing padding not kept).
    `itempanel_patch` → `btnlabel_patch` (VWF only) → `tilepanel_patch` → `bootfix_patch` (**last**: it appends a stub
    after the end of arm9, so nothing may grow an autoload block after it).
 5. **typeset_check** report (never fails the build).
-6. **Graphics** (`graphics/graphics_step.apply`): regenerate 45 files from the original ones, compare with
+6. **Graphics** (`graphics/graphics_step.apply`): regenerate 51 files from the original ones, compare with
    `manifest.json`, copy.
 7. **SC0–3** (`tools/sc_tool.py build` + `check` per file).
-8. Assemble with ndspy (only changed files are replaced).
+8. Assemble with ndspy (only changed files are replaced); `banner_patch` rewrites the banner titles.
 
-Measured result of the v0.3.2 build (MD5 `aa0b1a57d134b85a5274e0e2dc038c94`; v0.3.1 was `c1dd38394ab6120e97773107caf6c820`): 235 arm9 strings moved (all
-in-image, 7,164 B in-image free left), ITCM pool 0x8B0 = 2,224 / 18,240 B (name entry, BDY1, CPK1), arm9 1,519,912 B,
-MESFILE 182,356 B in 41 entries with the 8 KB cache patch, HELP 47,412 B, SC0 +18,864 B / SC1 +21,812 / SC2 +21,172 /
-SC3 +14,748, 0 oversize events, typeset summary all 0.
+Measured result of the v0.3.3 build (MD5 `17d19da648b60822bc61904f8857b0c8`, CRC32 `4E8BA7A4`, 60,438,792 B; v0.3.2 was
+`aa0b1a57d134b85a5274e0e2dc038c94`): 235 arm9 strings moved (all in-image, 7,169 B in-image free left), name-entry pool 1,372 B of
+18,240 B plus BDY1/CPK1/CTL1, MESFILE 182,328 B in 41 entries with the 8 KB cache patch, HELP 47,412 B, SC0 +18,864 B /
+SC1 +21,812 / SC2 +21,172 / SC3 +14,748, 0 oversize events, typeset summary all 0. Files that differ from v0.3.2: arm9, banner,
+MESFILE, `__marker`, `kbj04`, `kbj08`, `Online24/27/31/33`; SC0–3, HELP, arm7 and overlay 0 are identical.
 
 ## 3. Public data format and hash verification
 
@@ -210,7 +211,10 @@ Popup 0x0204E3F0 and list 0x0204D594 print line 2 at fixed x on a 144 px surface
 ### 7.8 Latin name entry (`tools/ne_patches.py`)
 `CTextPadView` (vtable 0x021558CC; run 0x020AFBB0), keys from `char*` table 0x02155408 (49 keys), candidate rows
 0x0215FE4C (50 × `{u16 lo, u16 hi, base*, variants*}`), extra rows 0x02155250. New layout A–Y | Z . , ' - 0–9 ! ? & / space |
-alphabet page, symbol page, hiragana (84), katakana (87); kanji ranges zeroed. Hooks (code in the pool):
+alphabet page, symbol page, `(`, `)`; kanji ranges zeroed. With `KEEP_KANA` (`--keep-kana`, the
+v0.1–v0.3.2 layout) the last two keys are hiragana (84) and katakana (87) pages instead; the flag changes only labels,
+rows and pool data. Other user of the pad: village passwords (0x020AE960, called from 0x02078AF0; `strcmp` 0x020CECF0 with
+the 24-entry table 0x021192A8, group `village_answers`, already English). Hooks (code in the pool):
 
 | Site | Original | New |
 |---|---|---|
@@ -251,9 +255,21 @@ input); a forced-timeout variant still boots (~10 frames late). melonDS core git
 Diagnosis credit: damon-daemon's v0.6 analysis (MIT). The site is inside the secure-area range 0x02000000–0x02007FFF:
 fine for decrypted dumps, emulators and flashcarts.
 
+### 7.12 Banner title (`tools/banner_patch.py`)
+Banner +0x240, six 0x100-byte UTF-16LE fields (JP EN FR DE IT ES; identical in the original, checked by SHA-1) → "Uncharted
+Waters IV\nROTA NOVA\nKOEI"; CRC16 (init 0xFFFF, poly 0xA001) of +0x20..+0x83F at +0x02. Icon untouched.
+
+### 7.13 Narrow-slot centring (`tools/center_patch.py`)
+The game centres with x = slot/2 − 3·strlen; the printer draws nothing when x < 0. `bl strlen` (0x020CED28) → `bl units0` (VWF1) at
+0x0201A2E8, 0x0204D5EC, 0x020BE808 (Prices category, 36 px of a 60 × 12 surface), 0x020BE9D0 (Prices region), 0x020EF4B8,
+0x02108ED0, 0x0210927C (Sound test; this was the "21 bytes" limit). About 30 more sites centre in 256 px and were left alone.
+0x020BE800 `bl 0x020C5BA0` (category name) → CTL1 helper in the pool: 18-entry table of short labels, 0 = full name.
+Goods Info (0x020C3D7C, 0x020C3F10; 72 × 36 surface): names rows 0x15A058/0x15A074 put the rate on line 3; `mov r3,#0` at 0x020C3E38,
+0x020C3E68, 0x020C3FB4, 0x020C3FE4 (pen x of the note on y = 24) → 33. Skipped with `--no-vwf`.
+
 ## 8. Graphics (`graphics/`)
 
-45 files; `manifest.json` holds `orig`/`new` SHA-1 per file. The ASCII font for the button atlases is read from the
+51 files; `manifest.json` holds `orig`/`new` SHA-1 per file. The ASCII font for the button atlases is read from the
 user's original arm9 (checked by SHA-1).
 
 | Files | Format | Script |
@@ -263,9 +279,11 @@ user's original arm9 (checked by SHA-1).
 | `_pxl/title/title02, title06` | PXL | do_title |
 | haifuhin, senrihin, tempcargo, kakutei, slackimg12/20, charselect, deck04 | PXL | do_misc |
 | `_pxl/__marker.pxl`, `__frame.pxl` | PXL atlases | do_atlas + spec_atlas (game ASCII font, text index 0xF + index-0 shadow, directional inpainting; dim labels DejaVu Bold 8; date glyphs → "/" and blank) |
+| (same, v0.3.3) wood plates Sale … Spoils | `__marker.pxl` | do_atlas `wood()`: one tone per row (median of the text-free pixels), VWF font with descenders |
 | `GRP/DSOBJ.DK4`, `GRP/DSOBJR.DK4` | raw 4bpp OBJ tiles, 1D | do_dsobj (ring buttons tiles 0–191, compass 368–383, date 384–391; prompt tiles 185–280) |
 | `FLS/M20, M22, M24.fls` | FLS movie, LZ10 strips | do_fls + flscodec (entries 27; 1–2; 3–4) |
 | `_pxl/online/Online50–62.pxl`, `Online00.pxl` | PXL 4bpp / 8bpp | do_online: captions in the game's VWF font (derived from the user's arm9 by `gfxlib.vwf_font()`: vwf + descender patches applied to a copy), white index 15 + index-1 outline, 14 px pitch, left x 40; ad page: two lines, DejaVu Bold 9 |
+| `_pxl/online/Online24, 27, 31, 33.pxl`; `_pxl/kbj04, kbj08.pxl` | PXL 8bpp | do_onlineui: text mask = luminance above/below the calmer third of a 13 × 7 window, grown 1 px, refilled by 60 Gauss-Seidel passes; own 5 px font; nearest colour among indices the picture already uses; plates widened to 7 rows; chat 4 lines at 6 px pitch (JP 5 at 5). Lanterns: paper rebuilt from its rims / clean row pixels, 7 px letters |
 | `FLS/logo.fls` entry 3 | FLS, 256×256 4bpp LZ10 frame | do_logo: "A REKOEITION GAME", DejaVu Sans Condensed 22, coverage → grey ramp indices 1–15 |
 
 PXL: header `u32 type (low byte = bpp), half (row bytes / 2), h, palOff, dataOff`; BGR555 palette; pixels linear. FLS: header
@@ -280,7 +298,8 @@ Fonts: DejaVu Sans 2.37 (Bold, Condensed Bold, Book), Liberation Sans 2.1.5 Bold
 ## 9. Testing tools
 
 - `tools/typeset_check.py <translation_dir> <arm9.bin|rom.nds> [-v] [--csv out]`: issues `overflow_default`,
-  `overflow_worst`, `stranded`, `leading_space`, `span_break`, `menu_wide`. `tools/rebalance_typo.py` re-breaks
+  `overflow_worst`, `stranded`, `leading_space`, `span_break`, `menu_wide`, `slot_wide` (names rows of group
+  `goods_categories` > 48 px, the column of Plaza > Trends). `tools/rebalance_typo.py` re-breaks
   flagged rows (DP over word breaks, protected spans, printer wrap as a hard constraint).
 - `tools/validate.py` (ASCII, tokens, `%s` count, 42-unit lines, line count), `tools/validate_extra.py` (leading
   spaces, breaks between name tokens, orphans; whitelist of deliberate right-aligned layouts).
@@ -325,8 +344,16 @@ Fonts: DejaVu Sans 2.37 (Bold, Condensed Bold, Book), Liberation Sans 2.1.5 Bold
   A timed press (A after 90 idle frames) ran all 72 to the end: 3,159 boxes, 0 flags.
 - **Widened info plates (v0.1–v0.3):** the code draws the value right after the plate, so wider labels covered it
   ("Wate150"); plates now keep their width. A squeezed "Water" needs ~19–21 px in a 16 px plate, hence "Wtr".
-- **Sound-test names:** the limit is 21 bytes (22+ is not drawn at all), not a pixel width.
 - **Boot-fix stub in ITCM:** impossible, ITCM is filled by do_autoload, i.e. after the hook point.
+- **Attack freeze at Hamburg (audit 2026-12-21):** not a bug of the patch. After "Yes", 0x0206ED34 → 0x02070B54 →
+  0x0206966C → 0x02069504 looks for the nearest free sea cell in a spiral of up to 1,250 rings around the fleet, decoding map
+  tiles as it goes. The test warp had put the fleet on forest, so the search ran on for good. The Japanese ROM does the
+  same from the same offsets; from water both start the battle. Warp tests must land on water.
+- **Which atlas labels are drawn:** blits are `0x020D3B34` / `0x020D3D30` (surface, atlas, sx, sy, [w, h, palette]). `__marker` =
+  0x02313F74, `__frame` = 0x02313F60. Blit code exists for the six big buttons (0x020480DC, row pitch 24), Accounts/
+  Delegate/Port Call/Attack/Patrol (0x02037254), the Sale/Local/Cargo column (0x02048098, trade screen 0x020C0FE4), and in
+  `__frame` Equip/Use/Remove, TYPE, RATE% and Arrives. No blit was found for Redo, OK, Cancel, Orders, Storage, Handouts or
+  Spoils.
 
 ## 11. Known issues
 
@@ -341,7 +368,8 @@ Fonts: DejaVu Sans 2.37 (Bold, Condensed Bold, Book), Liberation Sans 2.1.5 Bold
 - `[FU]` with three 16-letter parts (296 px) can never fit a 228 px line (4 rows).
 - Messages with a runtime `%s` (e.g. MESFILE entry 11, messages 905/906, "a terrible %s") cannot be grammatical for every value.
 - Gallery: the CG title list in MESFILE and the arm9 gallery titles differ slightly in wording.
-- Untranslated: title logo (title03/05, winframe00), attract-movie name captions (M28), shop-sign kanji, the kana-mode
-  keys of the name keyboard.
+- Japanese on purpose: title logo (title03/05, logo, M28 #4–5), Uncharted Waters Online logo and CERO badge (Online00).
+  Unused files keep Japanese art: evstill168–171/206–209, SLACKIMG [12] [13] [19] [20], CMMNIMG.DK4, WINFRAME.DK4,
+  startmenu0, winframe00.
 - Ship-info plate "Wtr" (16 px plate).
 - `--no-vwf`: 34 HELP pages stay Japanese; ~2,959 dialogue lines auto-wrap.

@@ -123,6 +123,7 @@ def cmd_build(a):
         # 1. arm9 names/menus (+ ITCM string pool, + Latin name entry)
         print('== arm9 strings + name entry')
         import ne_patches
+        ne_patches.KEEP_KANA = a.keep_kana
         newa = ne_patches.build_arm9(os.path.join(tr, 'names.csv'), open(arm9, 'rb').read(),
                                      align=a.align, repack=a.arm9_repack, name_entry=not a.no_name_entry)
         # 1b. birthday calendar grid at fixed cell positions (MO01; code + table in the ITCM pool)
@@ -131,6 +132,10 @@ def cmd_build(a):
         bday_patch.apply(newa, bytes([6] * 96) if a.no_vwf else _tc.table_for_original(open(arm9, 'rb').read()))
         import cannonpick_patch                         # refit cannon picker: "Pow N" on line 2 (MO17)
         cannonpick_patch.apply(newa)
+        if not a.no_vwf:                                # Prices buttons: short labels for categories > 36 px
+            import center_patch
+            used = center_patch.apply_pool(newa, _tc.table_for_original(rom.arm9))
+            print('Prices buttons:', ', '.join('%s -> %s' % kv for kv in used.items() if kv[0] != kv[1]))
         open(arm9, 'wb').write(bytes(newa))
 
         # 2. messages + help (+ MESFILE tables, maybe 8 KB cache patch)
@@ -173,6 +178,7 @@ def cmd_build(a):
         import font_descender_patch, nlflush_patch      # order: VWF -> font (descenders + ~ " ') -> newline flush
         font_descender_patch.apply(b); nlflush_patch.apply(b)
         import numfmt_patch, itempanel_patch, btnlabel_patch, tilepanel_patch
+        if not a.no_vwf: center_patch.apply_code(b)     # narrow-slot centring in px (blank Prices buttons), Goods Info notes
         numfmt_patch.apply(b)                           # ASCII %s numbers
         itempanel_patch.apply(b)                        # item panel: room column follows the category (IPW1, ITCM), "Effect 34"
         if not a.no_vwf: btnlabel_patch.apply(b)        # button-bar label widths; needs VWF block; grows ITCM
@@ -186,7 +192,7 @@ def cmd_build(a):
         import typeset_check
         summ, iss = typeset_check.check(tr, typeset_check.table_from_arm9(b))
         print('== typeset_check:', typeset_check.summary_line(summ))
-        bad = [i for i in iss if i['issue'].startswith('overflow') or i['issue'] in ('leading_space', 'menu_wide')]
+        bad = [i for i in iss if i['issue'].startswith('overflow') or i['issue'] in ('leading_space', 'menu_wide', 'slot_wide')]
         for i in bad[:20]: print('   %-16s %-30s %s' % (i['issue'], i['key'], i['detail']))
         if len(bad) > 20: print('   ... %d more (python3 -I tools/typeset_check.py <translation> <out.nds> -v)' % (len(bad) - 20))
 
@@ -221,6 +227,9 @@ def cmd_build(a):
             new = open(os.path.join(fs, p), 'rb').read()
             if new != rom.files[fid]: rom.files[fid] = new
         rom.arm9 = open(arm9, 'rb').read()
+        import banner_patch                             # DS menu title (6 language slots) + banner CRC
+        rom.iconBanner = banner_patch.apply(rom.iconBanner)
+        print('== banner:', ' / '.join(banner_patch.TITLE.split('\n')))
         rom.saveToFile(a.out)
         print('wrote', a.out)
 
@@ -231,6 +240,7 @@ if __name__ == '__main__':
     b.add_argument('--align', type=int, default=4); b.add_argument('--arm9-repack', action='store_true')
     b.add_argument('--no-vwf', action='store_true', help='fixed 6 px ASCII (HELP fix still applied)')
     b.add_argument('--no-name-entry', action='store_true', help='keep the kana name-entry grid')
+    b.add_argument('--keep-kana', action='store_true', help='keep the hiragana/katakana pages in name entry (v0.3.2 layout)')
     b.add_argument('--no-graphics', action='store_true')
     a = ap.parse_args()
     {'init': cmd_init, 'build': cmd_build}[a.cmd](a)

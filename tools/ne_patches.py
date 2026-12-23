@@ -24,7 +24,9 @@ Name entry (CTextPadView, arm9 0x020AE8xx-0x020B1xxx)
       F G H I J | 0 1 2 3 4
       K L M N O | 5 6 7 8 9
       P Q R S T | ! ? & / _(space)
-      U V W X Y | a(all letters) *(symbols) HIRA(hiragana key) KATA(katakana key)
+      U V W X Y | a(all letters) *(symbols) ( )
+    v0.1-v0.3.2 had a hiragana and a katakana page on the last two keys; KEEP_KANA = True (dk4.py/build.py
+    --keep-kana) brings them back. Nothing else depends on the switch.
     Tapping a key shows its candidates (letters: upper, lower); tap one to insert.
     half_width: on OK, full-width ASCII look-alikes are stored as 1-byte ASCII
       (hook at 0x020AFC64, the single strcpy that hands the name back to the game);
@@ -58,6 +60,7 @@ EXPECT = {HOOK_STRCPY: '476d75dcdab2c7a425a4520bd1dcee4863d482a0', HOOK_SETDEF: 
 FW = {}  # ASCII -> full-width SJIS look-alike (Unicode full-width forms; space, " and ' differ)
 for c in range(0x21, 0x7F): FW[c] = chr(c - 0x21 + 0xFF01)
 FW[0x20] = '\u3000'; FW[0x22] = '\u201d'; FW[0x27] = '\u2019'
+KEEP_KANA = False                 # True: last two keys = hiragana / katakana pages (as in v0.1-v0.3.2)
 NO_NARROW = {0x25, 0x5C, 0x7B, 0x7D}   # never turn into % \ { } (format / markup chars)
 
 def u32(a, o): return struct.unpack_from('<I', a, o)[0]
@@ -122,6 +125,7 @@ def _key_layout(a):
         lab = FW[ord(ch)]
         keys.append((lab, '\u3000' if ch == '_' else lab))
     keys += [('\uff41', None), ('\u2606', None), ('\u3042', hira), ('\u30a2', kata)]
+    if not KEEP_KANA: keys[-2:] = [(FW[ord(c)], FW[ord(c)]) for c in '()']
     assert len(keys) == 49 and len(hira) <= 90 and len(kata) <= 90
     return keys
 

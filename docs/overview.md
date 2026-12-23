@@ -27,6 +27,9 @@ them.
   sea-mode Explore/Attack/Info panels, the item pop-up, the button bars, the birthday calendar and the cannon list.
 - **The names are Koei's own.** The opening movie shows English name cards; the patch uses those spellings exactly
   (Hoodlum Joakim Bergstrom, Lil Argot, Camille Overijssel). Two names follow real history: Coen and the Netherlands.
+- **Nothing is left in Japanese except logos.** Since v0.3.3 the game's name in the DS menu, the lanterns in East Asian
+  towns (ALE, INN) and the PC-game screenshots under Extras > About Online are in English too, and the name keyboard has
+  no Japanese pages. The title logo, the Koei and Uncharted Waters Online logos and the age-rating badge stay as they were.
 - **It starts in melonDS.** The original game showed two white screens in the melonDS emulator because of a timing
   problem at start-up; the patch fixes it.
 
@@ -46,14 +49,14 @@ replayed automatically and each of more than 18,000 dialogue boxes was checked f
 crashes or freezes were found. The start-up fix was checked in melonDS. For v0.3.2, the 6,130 lines the replay never reached
 (lines that only appear after particular story choices, menus or alternative wordings) were each shown on screen and
 checked too; the problems were a doubled full stop after the company name ("Castor & Co..") and one word left alone
-on a line, both fixed.
+on a line, both fixed. For v0.3.3, every help page and all but seven
+leftover, unused system messages were opened on screen as well.
 
 ## What is not done yet
 
 - It has not been tested on a real DS or a flashcart, only in emulators.
 - Some story branches (other choices, events after battles) were only partly played. Their lines have all been
   shown and checked one by one, but not in the order and situation a player meets them.
-- The title logo, a few shop signs and the name captions of the attract movie are still in Japanese.
 - Very long names (three parts of 16 letters each) can spill over the line in the four places where the full name is
   printed.
 

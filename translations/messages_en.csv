@@ -2121,14 +2121,14 @@ COMMON/MESFILE.DK4,22,2118,329dec0377b2fcccf2dc968106fe05db97e7770a,"Admiral, we
 COMMON/MESFILE.DK4,22,2119,53e72f8ee0115b174b0995d8a9585e8d9f93daea,"Admiral, we're withdrawing!"
 COMMON/MESFILE.DK4,22,2120,2d22103397a688c6f894a6a1f5f0f026bf7d530e,"Admiral, we're getting out of here!"
 COMMON/MESFILE.DK4,22,2121,6f0b27da02d3578b2f79df87c7a260a5e5d5bce9,"Admiral, we are withdrawing!"
-COMMON/MESFILE.DK4,22,2122,7720a112d702d9b739e8626edd9ee60e1a199bf2,We'll attack the %s.\nIs that all right?
+COMMON/MESFILE.DK4,22,2122,7720a112d702d9b739e8626edd9ee60e1a199bf2,We'll attack %s.\nIs that all right?
 COMMON/MESFILE.DK4,22,2123,406a9b4315622cd13acd19a80b74879786b28879,Target: %s.\nConfirm?
-COMMON/MESFILE.DK4,22,2124,4b1bcb2965e5ef0195e78eccf9b7e6050a34d6be,We'll attack the %s.\nOkay?
-COMMON/MESFILE.DK4,22,2125,44344c82426d4d7923a475859c126dded934ac75,We're going to attack the %s.\nAre you sure?
-COMMON/MESFILE.DK4,22,2126,4613b946a572c467e2e7f81599f2d3d5a01405d3,We're hittin' the %s.\nYou sure?
-COMMON/MESFILE.DK4,22,2127,ba84d06381f117cb05f8eaa9027673b5ebce8cef,We shall attack the %s.\nYou are certain?
-COMMON/MESFILE.DK4,22,2128,673bdab882672265b07be3e9589d2c6b282c9b5d,"We're gonna attack the %s.\nThat's okay, right?"
-COMMON/MESFILE.DK4,22,2129,5517981035952e7b4a176f38d0bbe53c74f036f4,We shall attack the %s.\nAre you quite sure?
+COMMON/MESFILE.DK4,22,2124,4b1bcb2965e5ef0195e78eccf9b7e6050a34d6be,We'll attack %s.\nOkay?
+COMMON/MESFILE.DK4,22,2125,44344c82426d4d7923a475859c126dded934ac75,We're going to attack %s.\nAre you sure?
+COMMON/MESFILE.DK4,22,2126,4613b946a572c467e2e7f81599f2d3d5a01405d3,We're hittin' %s.\nYou sure?
+COMMON/MESFILE.DK4,22,2127,ba84d06381f117cb05f8eaa9027673b5ebce8cef,We shall attack %s.\nYou are certain?
+COMMON/MESFILE.DK4,22,2128,673bdab882672265b07be3e9589d2c6b282c9b5d,"We're gonna attack %s.\nThat's okay, right?"
+COMMON/MESFILE.DK4,22,2129,5517981035952e7b4a176f38d0bbe53c74f036f4,We shall attack %s.\nAre you quite sure?
 COMMON/MESFILE.DK4,22,2130,37ec153a915244b4cc334f7ef435c29254da587e,"Admiral, the victory is ours!"
 COMMON/MESFILE.DK4,22,2131,e9a6ffcc8d990fdb73e16bc5227f1b86fb8c043d,"Admiral, victory is ours!"
 COMMON/MESFILE.DK4,22,2132,fc6815c83ae3f26f368e5d5a9941e34e3ae2056e,"Admiral, we won!"
@@ -3317,8 +3317,8 @@ COMMON/MESFILE.DK4,37,3314,0ff8283dd6233a984a748e27ffc5fdba52f1ba52,"Ships come 
 COMMON/MESFILE.DK4,37,3315,dcdc4d67c940b8a4578218af167c2080c22d3ed7,  A world faithfully recreating the era!
 COMMON/MESFILE.DK4,38,3316,e2cbff4e2c3764d8292e8af4bf6e72d749289cee,"The sea, showing many faces by region\nand time of day, is recreated in grand\nbeauty. The cities you visit boast\nlandmarks such as the Leaning Tower of\nPisa and the Parthenon.\nYou can explore inland from town gates\nand landing points. Sail up the Nile or\nexcavate the pyramids: the stage for\nadventure is endless."
 COMMON/MESFILE.DK4,38,3317,55883b70a9e936f027ce5b775ba24dade7638d84,  About the Online tie-in
-COMMON/MESFILE.DK4,38,3318,f527c6746c5437199375232527a936c90809dfc0,Daikoukai Jidai IV: Rota Nova offers\nfeatures that tie in with the Windows\nversion of Uncharted Waters Online\nto make the game even more fun.\n\n
-COMMON/MESFILE.DK4,38,3319,d0f94ce156445d7cd0d0feac380f4267c280bace,"Join the Windows version of Uncharted\nWaters Online and complete quests\nto receive passwords paired with\nvillage names.\n\nIn Daikoukai Jidai IV: Rota Nova, sail\nto the named village and use the\npassword, and new trade goods will\nappear there for you to trade."
+COMMON/MESFILE.DK4,38,3318,f527c6746c5437199375232527a936c90809dfc0,Uncharted Waters IV: Rota Nova offers\nfeatures that tie in with the Windows\nversion of Uncharted Waters Online\nto make the game even more fun.\n\n
+COMMON/MESFILE.DK4,38,3319,d0f94ce156445d7cd0d0feac380f4267c280bace,"Join the Windows version of Uncharted\nWaters Online and complete quests\nto receive passwords paired with\nvillage names.\n\nIn Uncharted Waters IV: Rota Nova, sail\nto the named village and use the\npassword, and new trade goods will\nappear there for you to trade."
 COMMON/MESFILE.DK4,38,3320,a523872020a94f542bb911905ae7ad11f6d20eb5,We made a lot\non that %s run.\nMaybe it could become\na Golden Route?
 COMMON/MESFILE.DK4,38,3321,2c987136aee801e16f04756ecb50b4f5738b6a2b,We made a lot\non that %s run.\nThis might be a Golden Route.
 COMMON/MESFILE.DK4,38,3322,aa37ae58eecd8ddd9dd284c01ce87c4256fedbc4,We made a lot\non that %s run!\nI bet it'll be a Golden Route!

@@ -174,13 +174,30 @@ Two screens build their layout by padding text with characters, which only works
 
 Both are small hooks in the ITCM pool. Lesson: when a UI is built by padding strings, a font change is a layout change.
 
+**Text inside screenshots (v0.3.3).** Four About Online slides are photos of the PC game with Japanese windows in them. A
+script finds the text pixels (they differ from the calm background next to them), fills them in from the pixels around
+them the way a photo editor's healing brush does, and draws English with a 5-pixel font made for this. It may only use the
+256 colours the picture already has, because the palette is part of the file. Where the English needed taller lines than
+the Japanese (6 px instead of 5), one of the five chat lines was dropped.
+
+**Labels that vanished (v0.3.3).** On the market's price screen 8 of 18 buttons were empty, although their text was
+translated. The code centres a label with "half the slot minus 3 px per byte", a safe estimate for Japanese. English names have
+more bytes than their width suggests, so the start position went negative and the drawing routine skipped the label. No text
+check could see that; only looking at the screen did. The fix swaps the byte count for the measured width.
+
+**The DS menu title.** The name shown by the console's own menu is not in the program but in a small "banner" block next to
+the icon: six fixed-size UTF-16 fields, one per language, protected by a checksum. If the checksum is wrong the DS shows
+no title, so the build recomputes it.
+
 ## 8. Name entry
 
 The original keyboard is a grid of kana. The patch rewrites its data tables (labels and candidate lists) into a Latin
 layout and adds three hooks: double the byte limit (8 two-byte characters → 16 letters), convert full-width letters
 to 1-byte ASCII when the name is handed back to the game, and widen them again when the keyboard re-opens with an
-existing name (the editor's caret logic assumes 2-byte characters). Japanese passwords can still be typed through
-the hiragana/katakana keys.
+existing name (the editor's caret logic assumes 2-byte characters). Since v0.3.3 the last two keys, which used to
+open hiragana and katakana pages, type brackets instead (`--keep-kana` restores them). Before removing them we checked who
+else uses the keyboard: villages ask for a password on it, and the game compares the typed text with a list of 24 words.
+Those words were already translated, so they are typed in English and no player can get stuck without kana.
 
 ## 9. Pictures
 
@@ -195,7 +212,7 @@ Info-panel plates must keep their original width, because the game prints the va
 earlier version widened them and the value was drawn over the label ("Wate150"). Labels are now fitted into the
 original width (smaller size or tighter letter spacing; "Wtr" as the one abbreviation).
 
-This repository contains only those scripts; the 45 pictures are regenerated from the user's own ROM and compared
+This repository contains only those scripts; the 51 pictures are regenerated from the user's own ROM and compared
 with SHA-1 hashes of the playtested results.
 
 ## 10. The pipeline and the public repository

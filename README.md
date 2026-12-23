@@ -1,4 +1,4 @@
-# Daikoukai Jidai IV: Rota Nova — English fan translation (v0.3.2)
+# Daikoukai Jidai IV: Rota Nova — English fan translation (v0.3.3)
 
 An English translation patch for the Japanese Nintendo DS game **Daikoukai Jidai IV: Rota Nova**
 (Uncharted Waters IV: Rota Nova, Koei; game code **ADKJ**), built from your own copy of the game.
@@ -10,8 +10,8 @@ game-derived file is produced on your machine from your own legally obtained cop
 
 | | |
 |---|---|
-| Status | v0.3.2 — complete translation, deep-playtested in **DeSmuME** on all four story routes, all four endings and the extra modes; boots and plays in **melonDS** (boot fix); not yet tested on real hardware |
-| Translated | 24,619 event-script lines (all four heroes), 3,668 system messages, 202 help pages, ~2,400 menu/item/port/ship/character strings, 45 pictures (info panels, ring menu, title prompts, movie subtitles, About Online slides, a boot slide) |
+| Status | v0.3.3 — complete translation, deep-playtested in **DeSmuME** on all four story routes, all four endings and the extra modes; boots and plays in **melonDS** (boot fix); not yet tested on real hardware |
+| Translated | 24,619 event-script lines (all four heroes), 3,668 system messages, 202 help pages, ~2,400 menu/item/port/ship/character strings, 51 pictures (info panels, ring menu, title prompts, movie subtitles, About Online slides and screenshots, two shop lanterns, a boot slide), the DS menu title |
 | Engine work | variable-width font, real descenders and punctuation glyphs, Latin name entry with 16-letter names, ASCII numbers, fixes for line breaks, help-page layout, button bars, sea-mode panels, item panel, birthday calendar and cannon picker; a boot fix for the melonDS white screen |
 
 > **Help wanted: playtesting.** If you find a crash, untranslated text, cut-off or garbled text, please
@@ -28,7 +28,7 @@ command.
    On Debian/Ubuntu also install the fonts used to redraw the pictures:
    `sudo apt install fonts-dejavu-core fonts-dejavu-extra fonts-liberation`.
 3. Run `python3 build.py --rom "Daikoukai Jidai IV - Rota Nova (Japan).nds"`.
-4. Load `work/out/DK4_RotaNova_English_v0.3.2.nds` in your emulator (tested with DeSmuME and melonDS; flashcarts and real hardware are untested).
+4. Load `work/out/DK4_RotaNova_English_v0.3.3.nds` in your emulator (tested with DeSmuME and melonDS; flashcarts and real hardware are untested).
 
 Documentation comes in three levels:
 
@@ -61,7 +61,7 @@ Documentation comes in three levels:
 ## Building
 
 ```sh
-python3 build.py --rom /path/to/ADKJ.nds [--workdir work] [--out FILE] [--no-vwf] [--no-name-entry] [--no-graphics]
+python3 build.py --rom /path/to/ADKJ.nds [--workdir work] [--out FILE] [--no-vwf] [--no-name-entry] [--keep-kana] [--no-graphics]
 ```
 
 What it does, in order (about 10 seconds):
@@ -71,16 +71,17 @@ What it does, in order (about 10 seconds):
    Each English row carries `src_sha1`, the SHA-1 of the source line it translates, so a wrong ROM or a misaligned
    row stops the build instead of putting text in the wrong place. The result is a normal working project in
    `work/project/` (the same CSVs the translators edit);
-3. runs `dk4.py build` on it: arm9 strings and code patches, message and help files, font, the 45 pictures
+3. runs `dk4.py build` on it: arm9 strings and code patches, message and help files, font, the 51 pictures
    (regenerated from your ROM's originals and checked against `graphics/manifest.json`) and the event scripts.
 
 The build prints the output's MD5. Built from the same ROM with the same font versions, the result is byte-identical
-to the tested v0.3.1 build.
+to the tested v0.3.3 build.
 
 | Option | Effect |
 |---|---|
 | `--no-vwf` | fixed 6 px font instead of the variable-width one (34 help pages then stay Japanese, and many dialogue lines auto-wrap; text is sized for the VWF) |
 | `--no-name-entry` | keep the original kana name-entry keyboard |
+| `--keep-kana` | keep the hiragana/katakana pages on the last two keys of the English name keyboard (v0.3.2 layout) |
 | `--no-graphics` | keep the Japanese pictures |
 | `--project-only` | stop after step 2 (for editing, below) |
 
@@ -118,7 +119,7 @@ scripts/scrub_check.sh   pre-publish check (no Japanese, no game data, no privat
 docs/                    three-level documentation
 ```
 
-## Known issues (v0.3.2)
+## Known issues (v0.3.3)
 
 - Tested in DeSmuME (headless, scripted) and booted/played in a headless melonDS build. Not yet tested on real DS
   hardware, flashcarts or melonDS with real BIOS/firmware dumps.
@@ -128,10 +129,9 @@ docs/                    three-level documentation
   names fit everywhere.
 - Maria Huamei Li is locked on a new save, as in the original game.
 - The town sign shows "Gov." (the sign holds 36 px); the message that names the building says "Governor's Office".
-- Not translated: the title logo, a few shop-sign kanji, the name captions of the attract movie, and the kana-mode
-  keys of the name keyboard.
+- Left in Japanese on purpose: the title logo (also in the attract movie), the Uncharted Waters Online logo and the CERO
+  rating badge on the About Online page.
 - The ship-info plate says "Wtr": the game prints the value right after the 16 px plate.
-- Sound-test track names longer than 21 bytes are not drawn by the game, so three names are shortened.
 - Dates are shown as month/day numbers with a slash ("1/ 6"); a "Jan 6" style would need a code change.
 
 ## Names

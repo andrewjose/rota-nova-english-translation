@@ -2,7 +2,7 @@
 """build.py - build the English Daikoukai Jidai IV: Rota Nova from your own ROM, in one command.
 
   python3 build.py --rom "Daikoukai Jidai IV - Rota Nova (Japan).nds" [--workdir work] [--out FILE]
-                   [--project-only] [dk4.py build options: --no-vwf --no-name-entry --no-graphics --align N]
+                   [--project-only] [dk4.py build options: --no-vwf --no-name-entry --keep-kana --no-graphics --align N]
 
 Steps:
   1. checks the ROM (SHA-1 57000b53914b27e20598fe35d6ed2abbb5905cdd);
@@ -29,6 +29,7 @@ def main():
     ap.add_argument('--out', help='output .nds (default <workdir>/out/DK4_RotaNova_English_v<VERSION>.nds)')
     ap.add_argument('--project-only', action='store_true')
     ap.add_argument('--no-vwf', action='store_true'); ap.add_argument('--no-name-entry', action='store_true')
+    ap.add_argument('--keep-kana', action='store_true')
     ap.add_argument('--no-graphics', action='store_true'); ap.add_argument('--align', type=int)
     a = ap.parse_args()
     proj = os.path.join(a.workdir, 'project')
@@ -39,7 +40,7 @@ def main():
     out = a.out or os.path.join(a.workdir, 'out', 'DK4_RotaNova_English_v%s.nds' % VERSION)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     cmd = [sys.executable, '-I', os.path.join(HERE, 'dk4.py'), 'build', a.rom, proj, out]
-    for f in ('no_vwf', 'no_name_entry', 'no_graphics'):
+    for f in ('no_vwf', 'no_name_entry', 'keep_kana', 'no_graphics'):
         if getattr(a, f): cmd.append('--' + f.replace('_', '-'))
     if a.align is not None: cmd += ['--align', str(a.align)]
     print('== dk4.py build'); sys.stdout.flush()

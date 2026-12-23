@@ -3,6 +3,33 @@
 All versions were tested in DeSmuME (headless, scripted through py-desmume) unless noted. Issue IDs in brackets
 (H.., D.., DR.., DRIL.., DH.., S2-..) refer to the internal playtest reports.
 
+## v0.3.3
+Finishes the leftovers found by the 2026-12-22 inventory. No story line changes; v0.3.2 save files work, v0.3.2
+*savestates* do not (the program file changed).
+- **DS menu title.** The name shown by the DS menu (and flashcart menus) is now "Uncharted Waters IV / ROTA NOVA / KOEI" in
+  all six language slots; the banner checksum is recomputed (`tools/banner_patch.py`).
+- **About Online screenshots.** The Japanese windows, speech balloons and chat logs inside four PC-game screenshots are
+  redrawn in English (`graphics/scripts/do_onlineui.py`).
+- **East Asian towns.** The tavern lantern reads ALE and the inn lantern INN.
+- **Plaza > Trends.** Two goods categories were wider than their 48 px column and lost their first letters: "Indulgences" is
+  now "Stimulants", "Precious Metal" is "Metals". `typeset_check` has a new `slot_wide` test for this column.
+- **Blank buttons on Market > Prices.** 8 of the 18 category buttons had no label at all: the game centres by byte count, and
+  names of 7+ letters got a negative position, which is not drawn. Labels in seven narrow slots are now centred by their real
+  width (`tools/center_patch.py`). Five names too wide for the button are shortened there only (Season., Delicac., Stimul.,
+  Aromat., Ornam.); the header shows the full name.
+- **Trade > Goods Info.** The percent sign after long category names was cut off. The rate is now on its own line, with
+  "Short" / "In Vogue" after it.
+- **Seasonings and Spices.** Two of the 18 goods categories were both called "Spices"; the one with salt and sugar is now
+  "Seasonings", as in the glossary. Two Extras messages now use "Uncharted Waters IV" like the rest of the game.
+- **Town attacks.** "We'll attack the Hamburg." -> "We'll attack Hamburg." (7 messages; the code only ever puts a town there).
+- **Name keyboard.** The hiragana and katakana pages are gone; their two keys now type "(" and ")". Build with
+  `--keep-kana` to get them back; nothing else depends on it. The village passwords are English, so kana is never needed.
+- **Wood plates** of the trade screen (Sale, Local, Cargo) and five more in the same picture: speckles removed, letters
+  with proper tails.
+- Checked, no change needed: the "Hamburg attack freeze" also happens in the untouched Japanese game, and only when a test
+  script has put the fleet on land.
+- Left as they are on purpose: title logo, Uncharted Waters Online logo, Koei copyright art, CERO rating badge.
+
 ## v0.3.2
 - **Every flag-gated story line seen on screen.** The 2,590 script rows the v0.3 replay never reached because a branch
   needed story flags it hadn't set were each shown in a real dialogue box (new `tools/playtest/replay2/force.py`:

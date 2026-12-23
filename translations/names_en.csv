@@ -1056,10 +1056,10 @@ offset,ram_addr,group,ref_type,max_bytes,ref_sites,table(base/stride),src_sha1,e
 0x15a03c,0x215a03c,ui,literal,7,0xc37a8,,6a3e8d615e683dd0764d82546fba2da580ae08f0,  -  
 0x15a044,0x215a044,ui,literal,7,0xc37ac,,b3aaab6feced9b62ccee1ebfc717ff4efd431832,      
 0x15a050,0x215a050,ui,literal,7,0xc3be4,,6a3e8d615e683dd0764d82546fba2da580ae08f0,  -  
-0x15a058,0x215a058,ui,literal,11,0xc3ef8,,480167ff1d658384d3d44dc8d58ef77f7aa80bb9,%s\n%s%4d\uFF05
+0x15a058,0x215a058,ui,literal,11,0xc3ef8,,480167ff1d658384d3d44dc8d58ef77f7aa80bb9,%s\n%s\n%d\uFF05
 0x15a064,0x215a064,ui,literal,7,0xc3efc,,d9ef1f2181b7c68ed593f8ddbcdae15827a68311,Short
 0x15a06c,0x215a06c,ui,literal,7,0xc3f00,,0080ea60b48a6cd243183b705ac86673174e6d5c,In Vogue
-0x15a074,0x215a074,ui,literal,11,0xc4074,,480167ff1d658384d3d44dc8d58ef77f7aa80bb9,%s\n%s%4d\uFF05
+0x15a074,0x215a074,ui,literal,11,0xc4074,,480167ff1d658384d3d44dc8d58ef77f7aa80bb9,%s\n%s\n%d\uFF05
 0x15a080,0x215a080,ui,literal,7,0xc4078,,d9ef1f2181b7c68ed593f8ddbcdae15827a68311,Short
 0x15a088,0x215a088,ui,literal,7,0xc407c,,0080ea60b48a6cd243183b705ac86673174e6d5c,In Vogue
 0x15a090,0x215a090,goods_categories,table,3,0x11b478,0x211b444/0x4,c98fb0141cc43e0f795de87722038177b70e84bd,Medicine
@@ -1074,10 +1074,10 @@ offset,ram_addr,group,ref_type,max_bytes,ref_sites,table(base/stride),src_sha1,e
 0x15a0d4,0x215a0d4,goods_categories,table,7,0x11b464,0x211b444/0x4,292b6aad48b8140011c4e2a1ccefa3997bc1fd87,Fibers
 0x15a0dc,0x215a0dc,goods_categories,table,7,0x11b468,0x211b444/0x4,d0773ead2636b576f39cf0b6ba79085f10ffa7d8,Luxuries
 0x15a0e4,0x215a0e4,goods_categories,table,7,0x11b444,0x211b444/0x4,213eae7a99cd78178531e61a0ea5c05a5168dff7,Food
-0x15a0ec,0x215a0ec,goods_categories,table,7,0x11b448,0x211b444/0x4,17548d383de0caa2c76857914bf129e7a70919ac,Spices
-0x15a0f4,0x215a0f4,goods_categories,table,7,0x11b454,0x211b444/0x4,7eca57f3f2fe0c01db80c72895f586ed5f328537,Indulgences
+0x15a0ec,0x215a0ec,goods_categories,table,7,0x11b448,0x211b444/0x4,17548d383de0caa2c76857914bf129e7a70919ac,Seasonings
+0x15a0f4,0x215a0f4,goods_categories,table,7,0x11b454,0x211b444/0x4,7eca57f3f2fe0c01db80c72895f586ed5f328537,Stimulants
 0x15a0fc,0x215a0fc,goods_categories,table,7,0x11b470,0x211b444/0x4,949a73cda177a54b3b8454ae6e5dedd72c781e37,Ornaments
-0x15a104,0x215a104,goods_categories,table,7,0x11b45c,0x211b444/0x4,e27e148e21453a8c4812ff1b9f521342f2eb82d8,Precious Metal
+0x15a104,0x215a104,goods_categories,table,7,0x11b45c,0x211b444/0x4,e27e148e21453a8c4812ff1b9f521342f2eb82d8,Metals
 0x15a10c,0x215a10c,goods_categories,table,7,0x11b460,0x211b444/0x4,f092ffd829a6e0bcc83b9ca42d6986442ed1e1b5,Crafts
 0x15a114,0x215a114,goods_categories,table,7,0x11b450,0x211b444/0x4,6502d392321aae521129287ec4f9ad588b75d2c0,Spices
 0x15a474,0x215a474,ui,literal,7,0xc6674,,dbfa6e0e36d3eb4df3afd47a2d2df4f49f9a4bcf,Left

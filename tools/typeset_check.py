@@ -26,6 +26,7 @@ Reports per row (script.csv text/choice + MESFILE rows of messages.csv):
   span_break        a line break inside a protected span (glossary multi-word name, "quoted title",
                     name token + its trailing punctuation, [FI] [FA])
   menu_wide         choice1 item wider than 252 px
+  slot_wide         names.csv row wider than the fixed slot of its group (W_SLOT)
 API:
   table_from_arm9(arm9)            -> 96-byte width table (VWF1 block; all 6 if no VWF block)
   check(tr_dir, table)             -> (summary dict, list of issue dicts)
@@ -39,6 +40,7 @@ import csv, os, re, sys, struct
 W_BOX = 228          # dialogue box width (harness trace2.py; kit replay)
 CELL = 6             # printer cell width; wrap test = right <= x + 2*CELL
 W_MENU = 252
+W_SLOT = {'goods_categories': 48}   # names.csv groups drawn in a fixed-width slot (Plaza > Trends: 48 px, cut on the left)
 SPACE_W = None       # set from table
 
 DEFAULTS = {
@@ -208,12 +210,17 @@ def check(tr_dir, tbl):
     for r in rows_of(tr_dir):
         for kind, det in check_row(r, tbl, wl, spans):
             out.append(dict(key=r['key'], issue=kind, detail=det, english=r['en']))
+    p = os.path.join(tr_dir, 'names.csv')
+    for r in csv.DictReader(open(p, encoding='utf-8-sig')) if os.path.exists(p) else ():
+        cap = W_SLOT.get(r['group'])
+        if cap and text_w(r['english'], tbl) > cap:
+            out.append(dict(key='names|' + r['offset'], issue='slot_wide', detail='%d px in %d' % (text_w(r['english'], tbl), cap), english=r['english']))
     summ = {}
     for i in out: summ[i['issue']] = summ.get(i['issue'], 0) + 1
     return summ, out
 
 def summary_line(summ):
-    keys = ['overflow_default', 'overflow_worst', 'stranded', 'leading_space', 'span_break', 'menu_wide']
+    keys = ['overflow_default', 'overflow_worst', 'stranded', 'leading_space', 'span_break', 'menu_wide', 'slot_wide']
     return ', '.join('%s %d' % (k, summ.get(k, 0)) for k in keys)
 
 # ------------------------------------------------------------------ rebalance

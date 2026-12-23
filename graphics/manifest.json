@@ -32,8 +32,8 @@
   "orig": "8d165435d31b5d6e6d073e8f34ccaa89fe523eba"
  },
  "_pxl/__marker.pxl": {
-  "new": "7647d1a09e7b3f67e0d73debaf6976f417a027a3",
-  "orig": "7c0a9bb206db14ac6fb711b5a1fdf34232e38767"
+  "orig": "7c0a9bb206db14ac6fb711b5a1fdf34232e38767",
+  "new": "013923cc8e41f2ea4d3b4df8ea09c4f65745c99a"
  },
  "_pxl/charselect.pxl": {
   "new": "baccb263210192870ba8e3ffefe30e99021c02aa",
@@ -79,6 +79,14 @@
   "new": "8b530bf6d920f8489695d07d8e2fb0c0db71d165",
   "orig": "3e1ce71655226d32f0e6920c6deea08908b6a480"
  },
+ "_pxl/kbj04.pxl": {
+  "orig": "8fc5c00e1f7b88831c2ffc7f9ebb76fb93e512ed",
+  "new": "5db21035b107ce0f769131fb0bea63102cb2e9c2"
+ },
+ "_pxl/kbj08.pxl": {
+  "orig": "a50eb978b33c05e30d91574f1e63cc78de693c39",
+  "new": "f528785a1c4e9e7a5cd9db3e861f93b5fef433ca"
+ },
  "_pxl/mysterymap/mys_hunt_d.pxl": {
   "new": "a6b302105aae9705b2df420205582547be6bd190",
   "orig": "850eb31734ae0beb653110fb50dd811ec41f60c4"
@@ -86,6 +94,22 @@
  "_pxl/online/Online00.pxl": {
   "new": "3f6093ec50d72ef8a04e45444aa2d982b306a091",
   "orig": "337ac01f26f0afe7136db39e708bac11cd99bc60"
+ },
+ "_pxl/online/Online24.pxl": {
+  "orig": "03cd2c16550ae9aa41950f15fdbe8038cc64e85d",
+  "new": "09801ab40de9c212ef83fac27831eeda23a8f6b2"
+ },
+ "_pxl/online/Online27.pxl": {
+  "orig": "6d58c476c3d883300ebd7417ec39be3ede6e0798",
+  "new": "d3205cc2f8514a39096511a4aab5ce8a5f08ff5f"
+ },
+ "_pxl/online/Online31.pxl": {
+  "orig": "7d062c365560a64184e3512b99022485b96c260d",
+  "new": "a4c92eb689e6f25d4df530ca72712a04a6ea7cfa"
+ },
+ "_pxl/online/Online33.pxl": {
+  "orig": "19510006cd44203df94dc643fe1fdb255500fd00",
+  "new": "f28896aa68f4b7335f050f23146182a5018b2e03"
  },
  "_pxl/online/Online50.pxl": {
   "new": "cdd215c792bd8a0e876f1600e99a54739ff38abd",

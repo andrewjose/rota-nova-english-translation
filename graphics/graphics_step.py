@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """English graphics for Daikoukai Jidai IV: Rota Nova (DS).
 
-No game art is stored in this repository. The 45 English images are regenerated from the original
+No game art is stored in this repository. The 51 English images are regenerated from the original
 files of YOUR ROM on every build by the scripts in scripts/ (label text, positions, fonts and
 clean-up rules), and every result is checked against manifest.json, which holds only SHA-1 hashes:
   orig = the untouched file from the Japanese ROM, new = the image that was playtested in v0.3.x.
@@ -36,11 +36,11 @@ def _font(fs, orig_arm9):
 
 def generate(fs, out, prev=None, orig_arm9=None, log=print):
     """run every per-image script: original files in fs -> English files in out"""
-    import do_panels, do_dock, do_title, do_misc, do_atlas, do_fls, do_dsobj, do_online, do_logo
+    import do_panels, do_dock, do_title, do_misc, do_atlas, do_fls, do_dsobj, do_online, do_onlineui, do_logo
     _font(fs, orig_arm9)
     os.makedirs(out, exist_ok=True)
     if prev: os.makedirs(prev, exist_ok=True)
-    for m in (do_panels, do_dock, do_title, do_misc, do_atlas, do_fls, do_dsobj, do_online, do_logo): m.run(fs, out, prev, log=log)
+    for m in (do_panels, do_dock, do_title, do_misc, do_atlas, do_fls, do_dsobj, do_online, do_onlineui, do_logo): m.run(fs, out, prev, log=log)
     files = []
     for root, _, fl in os.walk(out):
         files += [os.path.relpath(os.path.join(root, f), out).replace(os.sep, '/') for f in fl]
